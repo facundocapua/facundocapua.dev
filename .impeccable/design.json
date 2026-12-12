@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T11:26:03+00:00",
+  "title": "Design System: facundocapua.dev",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f6f8fa",
+        "oklch": "oklch(97.8% 0.003 248)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#262627",
+          "#444546",
+          "#656668",
+          "#88898b",
+          "#adaeaf",
+          "#d0d1d2",
+          "#eeeeef"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Clean Sheet",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Repository Ink",
+        "canonical": "#0d1117",
+        "oklch": "oklch(17.6% 0.014 258)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#42454b",
+          "#62666e",
+          "#858991",
+          "#aaaeb4",
+          "#ced1d5",
+          "#eceff2"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#4a5562",
+        "oklch": "oklch(44.5% 0.026 253)",
+        "tonalRamp": [
+          "#090b0f",
+          "#22272d",
+          "#3e464f",
+          "#5d6774",
+          "#808a97",
+          "#a7afb9",
+          "#cbd2d9",
+          "#eaeff4"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "#0d1117",
+        "oklch": "oklch(17.6% 0.014 258)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#42454b",
+          "#62666e",
+          "#858991",
+          "#aaaeb4",
+          "#ced1d5",
+          "#eceff2"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "canonical": "#d0d7de",
+        "oklch": "oklch(87.6% 0.012 248)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#41464a",
+          "#61676c",
+          "#848a8f",
+          "#aaaeb3",
+          "#ced1d5",
+          "#eceff1"
+        ]
+      },
+      "main": {
+        "role": "primary",
+        "displayName": "Leadership Blue",
+        "canonical": "#3b5bdb",
+        "oklch": "oklch(52.6% 0.199 268)",
+        "tonalRamp": [
+          "#030726",
+          "#111f59",
+          "#253b92",
+          "#3a58ce",
+          "#5d80f0",
+          "#8aaaff",
+          "#b6cfff",
+          "#dbeeff"
+        ]
+      },
+      "main-ink": {
+        "role": "primary",
+        "displayName": "Leadership Blue Ink",
+        "canonical": "#3451c7",
+        "oklch": "oklch(48.7% 0.186 268)",
+        "tonalRamp": [
+          "#030725",
+          "#122056",
+          "#263c8d",
+          "#3c5ac8",
+          "#6081ea",
+          "#8caafd",
+          "#b8d0ff",
+          "#ddeeff"
+        ]
+      },
+      "cloud": {
+        "role": "secondary",
+        "displayName": "Cloud Orange",
+        "canonical": "#f08c00",
+        "oklch": "oklch(73.1% 0.167 63)",
+        "tonalRamp": [
+          "#1a0400",
+          "#431800",
+          "#713000",
+          "#a14a00",
+          "#c57200",
+          "#e09e60",
+          "#f8c69a",
+          "#ffe7c9"
+        ]
+      },
+      "cloud-ink": {
+        "role": "secondary",
+        "displayName": "Cloud Rust",
+        "canonical": "#9a4f00",
+        "oklch": "oklch(51.0% 0.125 56)",
+        "tonalRamp": [
+          "#180600",
+          "#3e1c00",
+          "#693606",
+          "#975113",
+          "#bb7744",
+          "#d7a17a",
+          "#f1c8ac",
+          "#ffe8d4"
+        ]
+      },
+      "ai": {
+        "role": "tertiary",
+        "displayName": "AI Green",
+        "canonical": "#12b886",
+        "oklch": "oklch(69.5% 0.143 165)",
+        "tonalRamp": [
+          "#001106",
+          "#00311d",
+          "#005636",
+          "#007d52",
+          "#21a076",
+          "#70c19f",
+          "#a7e0c6",
+          "#d2f9e6"
+        ]
+      },
+      "ai-ink": {
+        "role": "tertiary",
+        "displayName": "AI Pine",
+        "canonical": "#08714f",
+        "oklch": "oklch(48.7% 0.102 164)",
+        "tonalRamp": [
+          "#000f07",
+          "#042f1f",
+          "#12513a",
+          "#227757",
+          "#529a7a",
+          "#86bca2",
+          "#b4dcc8",
+          "#dbf6e8"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Cool Paper (dark)",
+        "canonical": "#0d1117",
+        "oklch": "oklch(17.6% 0.014 258)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#42454b",
+          "#62666e",
+          "#858991",
+          "#aaaeb4",
+          "#ced1d5",
+          "#eceff2"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Clean Sheet (dark)",
+        "canonical": "#12171f",
+        "oklch": "oklch(20.3% 0.018 260)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24272b",
+          "#41454c",
+          "#616670",
+          "#848a93",
+          "#aaaeb6",
+          "#ced1d7",
+          "#eceff3"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Repository Ink (dark)",
+        "canonical": "#e6edf3",
+        "oklch": "oklch(94.3% 0.011 244)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242729",
+          "#414649",
+          "#61676c",
+          "#848a8f",
+          "#aaaeb2",
+          "#ced1d4",
+          "#eceff1"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Muted Slate (dark)",
+        "canonical": "#9aa5b1",
+        "oklch": "oklch(71.7% 0.021 250)",
+        "tonalRamp": [
+          "#090b0e",
+          "#22272c",
+          "#3f464d",
+          "#5e6771",
+          "#818a94",
+          "#a7afb7",
+          "#ccd2d8",
+          "#ebeff3"
+        ]
+      },
+      "rule-soft-dark": {
+        "role": "neutral",
+        "displayName": "Soft Rule (dark)",
+        "canonical": "#2b323b",
+        "oklch": "oklch(31.4% 0.019 255)",
+        "tonalRamp": [
+          "#090b0e",
+          "#23272b",
+          "#40464c",
+          "#5f6770",
+          "#838a93",
+          "#a9aeb6",
+          "#cdd1d7",
+          "#eceff3"
+        ]
+      },
+      "main-dark": {
+        "role": "primary",
+        "displayName": "Leadership Blue tint (dark)",
+        "canonical": "#7c93ff",
+        "oklch": "oklch(69.4% 0.160 273)",
+        "tonalRamp": [
+          "#050821",
+          "#19214f",
+          "#313d83",
+          "#4b5bba",
+          "#6d81dc",
+          "#97aaf2",
+          "#bfcfff",
+          "#e2edff"
+        ]
+      },
+      "main-ink-dark": {
+        "role": "primary",
+        "displayName": "Leadership Blue Ink (dark)",
+        "canonical": "#8fa3ff",
+        "oklch": "oklch(73.8% 0.135 273)",
+        "tonalRamp": [
+          "#06091e",
+          "#1c2249",
+          "#353f79",
+          "#505ead",
+          "#7283d0",
+          "#9baae8",
+          "#c3cffd",
+          "#e4edff"
+        ]
+      },
+      "cloud-dark": {
+        "role": "secondary",
+        "displayName": "Cloud Orange tint (dark)",
+        "canonical": "#ffa94d",
+        "oklch": "oklch(80.3% 0.146 65)",
+        "tonalRamp": [
+          "#180600",
+          "#3f1c00",
+          "#6b3500",
+          "#9a5100",
+          "#bd7726",
+          "#d9a16a",
+          "#f2c8a1",
+          "#ffe8cd"
+        ]
+      },
+      "cloud-ink-dark": {
+        "role": "secondary",
+        "displayName": "Cloud Rust (dark)",
+        "canonical": "#ffb466",
+        "oklch": "oklch(82.6% 0.129 65)",
+        "tonalRamp": [
+          "#170700",
+          "#3c1e00",
+          "#663800",
+          "#945500",
+          "#b77a38",
+          "#d4a373",
+          "#eec9a7",
+          "#ffe9d1"
+        ]
+      },
+      "ai-dark": {
+        "role": "tertiary",
+        "displayName": "AI Green tint (dark)",
+        "canonical": "#3ddba6",
+        "oklch": "oklch(79.8% 0.150 166)",
+        "tonalRamp": [
+          "#001106",
+          "#00321d",
+          "#005637",
+          "#007e52",
+          "#07a176",
+          "#6bc29f",
+          "#a4e1c6",
+          "#d0fae7"
+        ]
+      },
+      "ai-ink-dark": {
+        "role": "tertiary",
+        "displayName": "AI Pine (dark)",
+        "canonical": "#4fe0b0",
+        "oklch": "oklch(81.7% 0.142 167)",
+        "tonalRamp": [
+          "#001107",
+          "#00311e",
+          "#005639",
+          "#007d56",
+          "#1ba07a",
+          "#6ec1a2",
+          "#a6e0c8",
+          "#d1f9e8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home statement, fluid from 2rem on phones to 3.75rem; Archivo 800 at width 118%."
+      },
+      "display-page": {
+        "displayName": "Display (page)",
+        "purpose": "Page titles on about and now (2.5rem to 4rem); the CV name caps at 4.5rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles on home and about."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Pull quotes inside prose, ruled above in ink."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Prose and CV section heads, popover heading at 1.125rem."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Role line, lead items on ahora."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All prose, max 68ch."
+      },
+      "label": {
+        "displayName": "Mono label",
+        "purpose": "Data only: hashes, dates, refs, nav, kbd, status toasts."
+      },
+      "display-signoff": {
+        "displayName": "Display (sign-off)",
+        "purpose": "Footer 'Shall we talk?' and the 404 title, up to 5rem."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Opening paragraph of About."
+      },
+      "open-item": {
+        "displayName": "Open item",
+        "purpose": "Each open item in the /now working tree."
+      },
+      "body-reading": {
+        "displayName": "Body (reading)",
+        "purpose": "Long-form prose on About."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Secondary notes and CV sub-copy."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Graph and working-tree captions."
+      },
+      "label-nav": {
+        "displayName": "Mono label (nav)",
+        "purpose": "Branch nav, language switch, contact address."
+      },
+      "label-sm": {
+        "displayName": "Mono label (small)",
+        "purpose": "Hashes, branch labels, repo links, kbd."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover-lift",
+        "value": "0 1.5rem 3rem -1rem rgb(13 17 23 / 0.35)",
+        "purpose": "Shortcuts popover only; backdrop rgb(13 17 23 / 0.35)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions."
+      },
+      {
+        "name": "duration-control",
+        "value": "160-180ms",
+        "purpose": "Border and fill changes on chips and buttons."
+      },
+      {
+        "name": "duration-graph",
+        "value": "200-240ms",
+        "purpose": "Branch isolation dimming, commit message weight/width, toast rise."
+      },
+      {
+        "name": "isolate-dim",
+        "value": "opacity 0.18",
+        "purpose": "Edges, nodes and commits outside the isolated branch."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "graph-narrow",
+        "value": "34rem (container)"
+      },
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Contact Row",
+      "kind": "custom",
+      "refersTo": "button-primary-copied",
+      "description": "Copy-email action (envelope + address in mono) followed by LinkedIn, GitHub and X icons; on copy the envelope swaps to an AI Pine check.",
+      "html": "<div class=\"ds-contact\"><button class=\"ds-copy\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"4.5\" width=\"20\" height=\"15\"/><path d=\"M2.5 5.5 12 13l9.5-7.5\"/></svg><span class=\"ds-addr\">me@facundocapua.dev</span></button><a class=\"ds-icon\" href=\"#\" aria-label=\"GitHub\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\"><path d=\"M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3\"/></svg></a></div>",
+      "css": ".ds-contact{display:flex;align-items:center;gap:.25rem;font-family:var(--font-display)}.ds-copy,.ds-icon{display:inline-flex;align-items:center;gap:.6rem;min-width:2.75rem;height:2.75rem;justify-content:center;padding:0 .625rem;border:0;background:none;color:var(--ink,#0d1117);cursor:pointer;transition:color 180ms cubic-bezier(.16,1,.3,1)}.ds-copy:hover,.ds-icon:hover{color:var(--main-ink,#3451c7)}.ds-copy:focus-visible,.ds-icon:focus-visible{outline:2px solid var(--main,#3b5bdb);outline-offset:3px}.ds-addr{font-family:'Martian Mono Variable',ui-monospace,monospace;font-stretch:87.5%;font-size:.875rem;text-decoration:underline;text-decoration-color:var(--rule-soft,#d0d7de);text-underline-offset:.3em}.ds-copy:hover .ds-addr{text-decoration-color:currentColor;text-decoration-thickness:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action (CV download/print): transparent with a 1px ink border, fills ink on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Imprimir</a>",
+      "css": ":host{--paper:#f6f8fa;--surface:#fff;--ink:#0d1117;--ink-2:#4a5562;--rule:#0d1117;--rule-soft:#d0d7de;--main:#3b5bdb;--main-ink:#3451c7;--on-main:#fff;--cloud:#f08c00;--ai:#12b886;--ai-ink:#08714f;--font-display:'Archivo Variable','Archivo',system-ui,sans-serif;--font-mono:'Martian Mono Variable',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn-ghost{display:inline-block;background:none;color:var(--ink);border:1px solid var(--rule);border-radius:0;padding:0.7rem 1rem;font:700 1rem/1.2 var(--font-display);font-stretch:110%;text-decoration:none;cursor:pointer;} .ds-btn-ghost:hover{background:var(--ink);color:var(--paper);} .ds-btn-ghost:focus-visible{outline:2px solid var(--main);outline-offset:3px;}"
+    },
+    {
+      "name": "Branch Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Branch-style mono nav; the current page is a solid ink block like a checked-out branch.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">main</a><a href=\"#\">sobre-mi</a><a href=\"#\">ahora</a></nav>",
+      "css": ":host{--paper:#f6f8fa;--surface:#fff;--ink:#0d1117;--ink-2:#4a5562;--rule:#0d1117;--rule-soft:#d0d7de;--main:#3b5bdb;--main-ink:#3451c7;--on-main:#fff;--cloud:#f08c00;--ai:#12b886;--ai-ink:#08714f;--font-display:'Archivo Variable','Archivo',system-ui,sans-serif;--font-mono:'Martian Mono Variable',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-nav{display:flex;gap:0.25rem;} .ds-nav a{display:block;padding:0.4rem 0.6rem;font-family:var(--font-mono);font-stretch:87.5%;font-variant-numeric:tabular-nums;font-size:0.875rem;color:var(--ink);text-decoration:none;border:1px solid transparent;} .ds-nav a:hover{border-color:var(--rule);} .ds-nav a:focus-visible{outline:2px solid var(--main);outline-offset:3px;} .ds-nav a[aria-current='page']{background:var(--ink);color:var(--paper);}"
+    },
+    {
+      "name": "Branch Chip",
+      "kind": "chip",
+      "refersTo": "branch-chip",
+      "description": "Graph legend toggle; pressing it isolates the branch.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" style=\"--c:#3b5bdb\" aria-pressed=\"true\"><span class=\"ds-swatch\"></span>liderazgo</button><button class=\"ds-chip\" style=\"--c:#f08c00\" aria-pressed=\"false\"><span class=\"ds-swatch\"></span>cloud</button><button class=\"ds-chip\" style=\"--c:#12b886\" aria-pressed=\"false\"><span class=\"ds-swatch\"></span>IA</button></div>",
+      "css": ":host{--paper:#f6f8fa;--surface:#fff;--ink:#0d1117;--ink-2:#4a5562;--rule:#0d1117;--rule-soft:#d0d7de;--main:#3b5bdb;--main-ink:#3451c7;--on-main:#fff;--cloud:#f08c00;--ai:#12b886;--ai-ink:#08714f;--font-display:'Archivo Variable','Archivo',system-ui,sans-serif;--font-mono:'Martian Mono Variable',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-chips{display:flex;gap:0.5rem;flex-wrap:wrap;} .ds-chip{display:inline-flex;align-items:center;gap:0.5rem;background:none;color:var(--ink);border:1px solid var(--rule-soft);border-radius:0;padding:0.3rem 0.6rem;font-family:var(--font-mono);font-stretch:87.5%;font-variant-numeric:tabular-nums;font-size:0.8125rem;cursor:pointer;transition:border-color 160ms var(--ease-out);} .ds-chip:hover,.ds-chip[aria-pressed='true']{border-color:var(--rule);} .ds-chip[aria-pressed='true']{background:var(--ink);color:var(--paper);} .ds-chip:focus-visible{outline:2px solid var(--main);outline-offset:3px;} .ds-swatch{width:1.1rem;height:3px;background:var(--c);}"
+    },
+    {
+      "name": "Commit Row",
+      "kind": "custom",
+      "refersTo": "head-tag",
+      "description": "One commit in the graph: mono meta line, optional HEAD tag, Archivo message that widens and bolds on hover.",
+      "html": "<a class=\"ds-commit\" href=\"#\" style=\"--c:#12b886\"><span class=\"ds-meta\">b009aeb · 2026 <span class=\"ds-tag\">HEAD -&gt; ia</span></span><span class=\"ds-msg\">AI-first: transformo el equipo de desarrollo</span></a>",
+      "css": ":host{--paper:#f6f8fa;--surface:#fff;--ink:#0d1117;--ink-2:#4a5562;--rule:#0d1117;--rule-soft:#d0d7de;--main:#3b5bdb;--main-ink:#3451c7;--on-main:#fff;--cloud:#f08c00;--ai:#12b886;--ai-ink:#08714f;--font-display:'Archivo Variable','Archivo',system-ui,sans-serif;--font-mono:'Martian Mono Variable',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-commit{display:block;color:var(--ink);text-decoration:none;font-family:var(--font-display);} .ds-meta{display:flex;align-items:center;gap:0.5rem;font-family:var(--font-mono);font-stretch:87.5%;font-variant-numeric:tabular-nums;font-size:0.75rem;line-height:1.3;color:var(--ink-2);} .ds-tag{background:var(--ai);color:#0d1117;font-weight:700;padding:0 0.35rem;} .ds-msg{display:block;font-size:1rem;line-height:1.3;font-weight:500;font-stretch:100%;transition:font-weight 200ms var(--ease-out),font-stretch 200ms var(--ease-out);} .ds-commit:hover .ds-msg,.ds-commit:focus-visible .ds-msg{font-weight:800;font-stretch:110%;} .ds-commit:hover .ds-msg{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:2px;} .ds-commit:focus-visible{outline:2px solid var(--main);outline-offset:3px;}"
+    },
+    {
+      "name": "Branch Underline",
+      "kind": "custom",
+      "description": "The one prose use of branch colour: branch names underlined 3px in their colour.",
+      "html": "<p class=\"ds-how\">Lidero desde <span class=\"ds-branch\" style=\"text-decoration-color:#3b5bdb\">main</span>, muevo equipos a la <span class=\"ds-branch\" style=\"text-decoration-color:#f08c00\">nube</span> y hoy a la <span class=\"ds-branch\" style=\"text-decoration-color:#12b886\">IA</span>.</p>",
+      "css": ":host{--paper:#f6f8fa;--surface:#fff;--ink:#0d1117;--ink-2:#4a5562;--rule:#0d1117;--rule-soft:#d0d7de;--main:#3b5bdb;--main-ink:#3451c7;--on-main:#fff;--cloud:#f08c00;--ai:#12b886;--ai-ink:#08714f;--font-display:'Archivo Variable','Archivo',system-ui,sans-serif;--font-mono:'Martian Mono Variable',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-how{font-family:var(--font-display);font-size:1.375rem;line-height:1.55;color:var(--ink);max-width:62ch;margin:0;} .ds-branch{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:0.2em;}"
+    },
+    {
+      "name": "Ruled Data Table",
+      "kind": "custom",
+      "description": "Certifications/CV rows: ink rule on top, soft hairlines between rows, mono data cells.",
+      "html": "<table class=\"ds-table\"><tbody><tr><th>AWS Solutions Architect</th><td>Amazon</td><td class=\"ds-verify\"><a href=\"#\">verificar</a></td></tr><tr><th>Magento Certified Developer</th><td>Adobe</td><td class=\"ds-verify\"><a href=\"#\">verificar</a></td></tr></tbody></table>",
+      "css": ":host{--paper:#f6f8fa;--surface:#fff;--ink:#0d1117;--ink-2:#4a5562;--rule:#0d1117;--rule-soft:#d0d7de;--main:#3b5bdb;--main-ink:#3451c7;--on-main:#fff;--cloud:#f08c00;--ai:#12b886;--ai-ink:#08714f;--font-display:'Archivo Variable','Archivo',system-ui,sans-serif;--font-mono:'Martian Mono Variable',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-table{width:100%;border-collapse:collapse;border-top:1px solid var(--rule);font-family:var(--font-display);color:var(--ink);} .ds-table th,.ds-table td{padding:0.85rem 1rem 0.85rem 0;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:baseline;} .ds-table th{font-weight:600;} .ds-table td{font-family:var(--font-mono);font-stretch:87.5%;font-variant-numeric:tabular-nums;font-size:0.8125rem;color:var(--ink-2);white-space:nowrap;} .ds-verify{text-align:right;} .ds-table a{color:inherit;text-decoration-thickness:1px;text-underline-offset:0.22em;} .ds-table a:hover{text-decoration-thickness:2px;}"
+    },
+    {
+      "name": "Shortcuts Popover",
+      "kind": "custom",
+      "description": "The only floating panel and the only shadow: surface, 1px ink border, mono kbd keys.",
+      "html": "<div class=\"ds-panel\"><h2>Atajos</h2><dl><div><dt><kbd>g</kbd><kbd>h</kbd></dt><dd>Inicio</dd></div><div><dt><kbd>?</kbd></dt><dd>Esta ayuda</dd></div></dl></div>",
+      "css": ":host{--paper:#f6f8fa;--surface:#fff;--ink:#0d1117;--ink-2:#4a5562;--rule:#0d1117;--rule-soft:#d0d7de;--main:#3b5bdb;--main-ink:#3451c7;--on-main:#fff;--cloud:#f08c00;--ai:#12b886;--ai-ink:#08714f;--font-display:'Archivo Variable','Archivo',system-ui,sans-serif;--font-mono:'Martian Mono Variable',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-panel{width:min(26rem,100%);padding:1.5rem;background:var(--surface);color:var(--ink);border:1px solid var(--rule);box-shadow:0 1.5rem 3rem -1rem rgb(13 17 23 / 0.35);font-family:var(--font-display);} .ds-panel h2{margin:0 0 1rem;font-size:1.125rem;font-stretch:112%;font-weight:800;} .ds-panel dl{margin:0;display:grid;gap:0.5rem;} .ds-panel dl div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--rule-soft);padding-bottom:0.5rem;} .ds-panel dt{display:flex;gap:0.25rem;font-family:var(--font-mono);font-stretch:87.5%;font-variant-numeric:tabular-nums;} .ds-panel dd{margin:0;color:var(--ink-2);} .ds-panel kbd{font-family:inherit;font-size:0.8125rem;border:1px solid var(--rule);padding:0.05rem 0.4rem;min-width:1.6rem;text-align:center;}"
+    },
+    {
+      "name": "Working Tree",
+      "kind": "custom",
+      "refersTo": "head-tag",
+      "description": "/now: open items on a dashed AI-green line above HEAD; hollow nodes in the item's branch colour (neutral for side projects), closing on a filled HEAD node.",
+      "html": "<ol class=\"ds-tree\"><li class=\"ds-open\"><span class=\"ds-branch\">AI</span><p>Leading a development team's transformation to an AI-first paradigm.</p></li><li class=\"ds-head\"><span class=\"ds-meta\">b009aeb <b>HEAD -&gt; ai</b> · 2026</span><span>AI-first: transforming the development team</span></li></ol>",
+      "css": ".ds-tree{list-style:none;margin:0;padding:0;font-family:var(--font-display);color:var(--ink,#0d1117)}.ds-tree li{position:relative;padding:0 0 2rem 3.25rem}.ds-tree li::after{content:'';position:absolute;left:.25rem;top:.2rem;width:1rem;height:1rem;border-radius:50%;box-sizing:border-box;border:3px solid var(--ai,#12b886);background:var(--paper,#f6f8fa);z-index:1}.ds-open::before{content:'';position:absolute;left:calc(.75rem - 1px);top:.7rem;bottom:-1.2rem;border-left:2px dashed var(--ai,#12b886)}.ds-branch{font-family:'Martian Mono Variable',monospace;font-size:.75rem;color:var(--ai-ink,#08714f)}.ds-open p{margin:.4rem 0 0;font-size:1.5rem;font-weight:700;font-stretch:108%;line-height:1.18}.ds-head{padding-bottom:0;border-top:1px solid var(--rule-soft,#d0d7de);padding-top:.5rem;display:grid;gap:.2rem}.ds-head::after{background:var(--ai,#12b886)!important}.ds-meta{font-family:'Martian Mono Variable',monospace;font-size:.75rem;color:var(--ink-2,#4a5562)}.ds-meta b{background:var(--ai,#12b886);color:#0d1117;padding:0 .35rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annotated Log",
+    "overview": "The site is an editorial document drawn in the language of version control. A cool, near-white paper carries near-black ink; a heavy, expanded grotesque speaks the statements; a narrow mono records the facts (hashes, dates, refs, keys). The one diagram is a vertical commit graph in which segment length is real duration, HEAD sits on top, and three branches each own exactly one colour. Everything else is ink, paper and 1px rules.\n\nDensity is editorial, not dashboard: one large statement, generous section gaps, prose held to about 68 characters, data set in dense ruled rows. Hierarchy comes from width and weight on a single variable face rather than from colour, boxes or depth. Interaction is quiet and typographic: hover thickens an underline, firms a border or fills a block in ink.\n\nThe world rejects the standard portfolio hero (photo, headline, card grid) and rejects terminal costume. It borrows git's vocabulary, not its green-on-black screen.",
+    "keyCharacteristics": [
+      "Cool paper, near-black ink, mirrored in dark mode.",
+      "Three branch colours (main, cloud, ai), each bound to its branch.",
+      "Archivo Variable at 800 with the width axis opened to 105–118% for display; Martian Mono at 87.5% width for data only.",
+      "1px ink rules for structure, 1px soft rules between rows.",
+      "Square corners everywhere; no cards; no shadows outside the shortcuts popover."
+    ],
+    "rules": [
+      {
+        "name": "The Branch Law Rule",
+        "body": "Main, cloud and ai each belong to their branch. Outside the graph they appear only where a branch is named: the \"Cómo trabajo\" paragraph underlines branch names 3px in their branch colour, and the featured project's ref line (`HEAD -> ai`) is set in AI Pine. Main additionally carries focus, selection and solid-button hover; ai carries the \"copied\" success state. No other use.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Variant Rule",
+        "body": "A branch colour that sets text uses its `-ink` variant; the base value is for strokes, swatches, underlines and fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lighter Tints Rule",
+        "body": "In dark mode every branch moves to its lighter tint; never reuse the light-mode branch hex on the dark ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Data-Only Mono Rule",
+        "body": "Mono sets data and machine output (hashes, dates, refs, branch-style nav, keys, status toasts, the 404 git error). It never sets a sentence of prose or a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Width Carries Weight Rule",
+        "body": "Emphasis is expressed on the width and weight axes of the one face. A commit message at rest is 500 at 100%; hovered, focused or HEAD it moves to 800 at 110%.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rules Not Shadows Rule",
+        "body": "Separate things with a 1px line: ink for structure (header, page heads, table tops, the graph column), soft for rows. No card, panel or button casts a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use the width axis for display: 118% for statements and section heads, 112% for titles and quotes, 105% for role lines.",
+      "**Do** set every hash, date, ref, key and nav label in Martian Mono at width 87.5% with tabular numerals.",
+      "**Do** separate content with 1px rules: ink for structure, rule-soft between rows.",
+      "**Do** use a branch's `-ink` variant whenever a branch colour sets text, and the lighter tint in dark mode.",
+      "**Do** show hover by thickening an underline (1px to 2px) or firming a border to ink.",
+      "**Do** keep motion on the ease-out curve `cubic-bezier(0.16, 1, 0.3, 1)` at 160–240ms, and honour reduced motion."
+    ],
+    "donts": [
+      "**Don't** use main, cloud or ai for anything that is not their branch, beyond main's interaction role and ai's copied state.",
+      "**Don't** set prose or headings in mono.",
+      "**Don't** round a corner, wrap content in a card, or add a shadow outside the shortcuts popover.",
+      "**Don't** add eyebrows or kickers above headings.",
+      "**Don't** dress the site as a terminal (dark green-on-black screens, prompts as decoration); git is the vocabulary, the document is the form."
+    ]
+  }
+}

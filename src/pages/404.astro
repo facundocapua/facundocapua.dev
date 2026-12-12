@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout locale="en" page="home" navCurrent={false} title="404 · Facundo Capua" description="Page not found.">
+  <section class="wrap nf">
+    <p class="mono code">fatal: ambiguous argument 'HEAD~404': unknown revision</p>
+    <h1 class="display">This page does not exist.</h1>
+    <p><a href="/">Back to home</a></p>
+    <p class="alt" lang="es">Esta página no existe. <a href="/es/">Volver al inicio</a></p>
+  </section>
+</Layout>
+
+<style>
+  .nf {
+    padding-block: clamp(4rem, 12vw, 9rem) 2rem;
+  }
+  .code {
+    color: var(--ink-2);
+    font-size: 0.875rem;
+  }
+  .alt {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule-soft);
+    color: var(--ink-2);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    margin: 1rem 0;
+  }
+</style>

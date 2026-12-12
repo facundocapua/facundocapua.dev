@@ -1,0 +1,386 @@
+---
+import { existsSync } from 'node:fs';
+import Layout from '../layouts/Layout.astro';
+import {
+  certifications,
+  companyName,
+  consulting,
+  earlyYears,
+  education,
+  formatPeriod,
+  languages,
+  roles,
+  skills,
+  type Role,
+} from '../data/cv';
+import { contact, ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const pdf = `/facundo-capua-cv-${locale}.pdf`;
+const hasPdf = existsSync(new URL(`../../public${pdf}`, import.meta.url));
+
+const copy = {
+  es: {
+    title: 'CV · Facundo Capua',
+    description: 'Historial profesional completo de Facundo Capua: roles, consultoría, certificaciones y formación.',
+    summary:
+      'Technology leader con más de 20 años en e-commerce y plataformas digitales. Especializado en Adobe Commerce y Adobe Experience Manager, arquitectura en AWS y DevOps. Lideré organizaciones de ingeniería de más de 140 personas y hoy llevo un equipo de desarrollo hacia un paradigma AI-first.',
+    download: 'Descargar PDF',
+    print: 'Imprimir',
+    experience: 'Experiencia',
+    consulting: 'Consultoría',
+    consultingNote: 'Proyectos de consultoría realizados en paralelo a los roles principales.',
+    early: 'Inicios',
+    certs: 'Certificaciones',
+    education: 'Formación',
+    languages: 'Idiomas',
+    skills: 'Tecnologías',
+  },
+  en: {
+    title: 'CV · Facundo Capua',
+    description: 'Facundo Capua’s full professional history: roles, consulting, certifications and education.',
+    summary:
+      'Technology leader with 20+ years in e-commerce and digital platforms. Specialized in Adobe Commerce and Adobe Experience Manager, AWS architecture and DevOps. I have led engineering organizations of 140+ people and I am now taking a development team to an AI-first paradigm.',
+    download: 'Download PDF',
+    print: 'Print',
+    experience: 'Experience',
+    consulting: 'Consulting',
+    consultingNote: 'Consulting engagements carried out alongside the main roles.',
+    early: 'Early years',
+    certs: 'Certifications',
+    education: 'Education',
+    languages: 'Languages',
+    skills: 'Technologies',
+  },
+}[locale];
+
+const sections: { id: string; title: string; note?: string; items: Role[] }[] = [
+  { id: 'experience', title: copy.experience, items: roles },
+  { id: 'consulting', title: copy.consulting, note: copy.consultingNote, items: consulting },
+];
+---
+
+<Layout locale={locale} page="cv" title={copy.title} description={copy.description}>
+  <article class="wrap cv">
+    <header class="top">
+      <div>
+        <h1 class="display">Facundo Capua</h1>
+        <p class="role">{t.role}</p>
+        <p class="mono reach">
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          {contact.links.map((l) => <a href={l.href}>{l.href.replace('https://', '')}</a>)}
+        </p>
+      </div>
+      <div class="actions">
+        {
+          hasPdf && (
+            <a class="btn" href={pdf} download>
+              {copy.download}
+            </a>
+          )
+        }
+        <button type="button" class="btn ghost" data-print>{copy.print}</button>
+      </div>
+    </header>
+
+    <p class="summary">{copy.summary}</p>
+
+    {
+      sections.map((s) => (
+        <section class="block" aria-labelledby={s.id}>
+          <h2 id={s.id}>{s.title}</h2>
+          {s.note && <p class="note">{s.note}</p>}
+          <ol class="roles">
+            {s.items.map((r) => (
+              <li id={r.id} class="role-row">
+                <p class="mono when">{formatPeriod(r, locale)}</p>
+                <div>
+                  <h3>
+                    {r.title[locale]} <span class="at">· {companyName(r, locale)}</span>
+                  </h3>
+                  {r.summary && <p class="desc">{r.summary[locale]}</p>}
+                  {r.points && (
+                    <ul class="points">
+                      {r.points[locale].map((p) => (
+                        <li>{p}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {r.stack && <p class="mono stack">{r.stack.join(' · ')}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+
+    <section class="block" aria-labelledby="early">
+      <h2 id="early">{copy.early}</h2>
+      <div class="role-row">
+        <p class="mono when">2007 – 2011</p>
+        <p class="desc">{earlyYears[locale]}</p>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section class="block" aria-labelledby="certs">
+        <h2 id="certs">{copy.certs}</h2>
+        <ul class="plain">
+          {
+            certifications.map((c) => (
+              <li>
+                {c.name} <span class="mono at">{c.issuer}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      <section class="block" aria-labelledby="education">
+        <h2 id="education">{copy.education}</h2>
+        <ul class="plain">
+          {
+            education.map((e) => (
+              <li>
+                {e.school} · {e.detail[locale]} <span class="mono at">{e.years}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <h2 id="languages" class="sub">{copy.languages}</h2>
+        <ul class="plain">{languages.map((l) => <li>{l[locale]}</li>)}</ul>
+      </section>
+    </div>
+
+    <section class="block" aria-labelledby="skills">
+      <h2 id="skills">{copy.skills}</h2>
+      <p class="mono stack">{skills.join(' · ')}</p>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .cv {
+    padding-top: clamp(3rem, 7vw, 5rem);
+    max-width: 72rem;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem 2rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1.5rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .role {
+    margin: 0.75rem 0 0;
+    font-weight: 700;
+    font-stretch: 105%;
+    font-size: 1.25rem;
+  }
+  .reach {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.8125rem;
+  }
+  .actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 0.7rem 1rem;
+    font: 700 1rem/1.2 var(--font-display);
+    font-stretch: 110%;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: var(--main);
+    border-color: var(--main);
+    color: var(--on-main);
+  }
+  .btn.ghost {
+    background: none;
+    color: var(--ink);
+    border-color: var(--rule);
+  }
+  .btn.ghost:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .summary {
+    max-width: 68ch;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    margin: 2rem 0 0;
+  }
+  .block {
+    margin-top: 3.5rem;
+  }
+  h2 {
+    margin: 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-stretch: 112%;
+  }
+  h2.sub {
+    margin-top: 2.5rem;
+  }
+  .note {
+    margin: 0.75rem 0 0;
+    color: var(--ink-2);
+    font-size: 1rem;
+  }
+  .roles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .role-row {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.25rem 2rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+    scroll-margin-top: 1rem;
+  }
+  .role-row:target {
+    background: color-mix(in srgb, var(--main) 8%, transparent);
+  }
+  .when {
+    margin: 0.2rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+    font-stretch: 105%;
+    line-height: 1.3;
+  }
+  .at {
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .desc {
+    margin: 0.4rem 0 0;
+    max-width: 68ch;
+  }
+  .points {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+    list-style: square;
+    max-width: 68ch;
+  }
+  .points li {
+    margin: 0.2rem 0;
+  }
+  .points li::marker {
+    color: var(--ink-2);
+  }
+  .stack {
+    margin: 0.6rem 0 0;
+    font-size: 0.75rem;
+    color: var(--ink-2);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 3rem;
+  }
+  .plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .plain li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .plain .at {
+    font-size: 0.75rem;
+    margin-left: 0.35rem;
+  }
+  @media (max-width: 48rem) {
+    .role-row,
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    :global(header.bar),
+    :global(.skip),
+    :global(.toast),
+    .actions {
+      display: none !important;
+    }
+    .cv {
+      padding: 0;
+      max-width: none;
+    }
+    h1 {
+      font-size: 26pt;
+    }
+    .summary {
+      font-size: 11pt;
+    }
+    .block {
+      margin-top: 16pt;
+    }
+    h2 {
+      font-size: 13pt;
+      break-after: avoid;
+    }
+    .reach {
+      font-size: 7.5pt;
+      gap: 0 10pt;
+      flex-wrap: nowrap;
+    }
+    .when {
+      white-space: nowrap;
+      font-size: 8.5pt;
+    }
+    .stack {
+      font-size: 7.5pt;
+    }
+    .role-row {
+      grid-template-columns: 10.5rem 1fr;
+      column-gap: 1.25rem;
+      padding: 7pt 0;
+      break-inside: avoid;
+    }
+    h3 {
+      font-size: 11pt;
+    }
+    .reach a {
+      text-decoration: none;
+    }
+  }
+  @page {
+    margin: 14mm 14mm;
+  }
+</style>

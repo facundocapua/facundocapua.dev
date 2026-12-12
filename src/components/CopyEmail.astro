@@ -1,0 +1,157 @@
+---
+import Icon from './Icon.astro';
+import { contact, ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  size?: 'md' | 'lg';
+}
+
+const { locale, size = 'md' } = Astro.props;
+const t = ui[locale];
+const copyLabel = `${t.copyEmail} (${contact.email})`;
+---
+
+<div class:list={['contact', size]}>
+  <ul class="links">
+    <li>
+      <button
+        type="button"
+        class="copy"
+        title={copyLabel}
+        aria-label={copyLabel}
+        data-copy-email={contact.email}
+        data-copied={t.copied}
+        data-failed={t.copyFailed}
+      >
+        <span class="glyphs">
+          <span class="glyph idle"><Icon name="email" /></span>
+          <span class="glyph done"><Icon name="check" /></span>
+        </span>
+        <span class="mono addr">{contact.email}</span>
+      </button>
+    </li>
+    {
+      contact.links.map((l) => (
+        <li>
+          <a href={l.href} rel="me noopener noreferrer" target="_blank" title={l.label}>
+            <Icon name={l.icon} /><span class="sr-only">{l.label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="status mono" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+  async function copy(btn: HTMLElement) {
+    const email = btn.dataset.copyEmail ?? '';
+    const status = btn.closest('.contact')?.querySelector<HTMLElement>('.status');
+    try {
+      await navigator.clipboard.writeText(email);
+      if (status) status.textContent = `${btn.dataset.copied ?? ''} ${email}`;
+      btn.dataset.state = 'copied';
+    } catch {
+      if (status) status.textContent = btn.dataset.failed ?? '';
+      window.location.href = `mailto:${email}`;
+    }
+    window.setTimeout(() => {
+      if (status) status.textContent = '';
+      delete btn.dataset.state;
+    }, 2400);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', () => copy(btn));
+  });
+  document.addEventListener('email:copy', () => {
+    const btn = document.querySelector<HTMLElement>('[data-copy-email]');
+    if (btn) copy(btn);
+  });
+</script>
+
+<style>
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+  }
+  .links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    /* Pull the row back so the first glyph aligns with the text edge above it. */
+    margin-inline-start: -0.625rem;
+    padding: 0;
+  }
+  .links a,
+  .copy {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: color 180ms var(--ease-out);
+  }
+  .links a:hover,
+  .copy:hover {
+    color: var(--main-ink);
+  }
+  /* The copy action shows the address itself, so it is readable and self-explaining. */
+  .copy {
+    grid-auto-flow: column;
+    gap: 0.6rem;
+    padding-inline: 0.625rem 0.75rem;
+    margin-inline-end: 0.5rem;
+    font: inherit;
+  }
+  .addr {
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-decoration-color: var(--rule-soft);
+    text-underline-offset: 0.3em;
+  }
+  .copy:hover .addr {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+  .glyphs {
+    display: grid;
+  }
+  .glyph {
+    grid-area: 1 / 1;
+    display: grid;
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 180ms var(--ease-out);
+  }
+  .done {
+    opacity: 0;
+    transform: scale(0.6);
+    color: var(--ai-ink);
+  }
+  .copy[data-state='copied'] .idle {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  .copy[data-state='copied'] .done {
+    opacity: 1;
+    transform: none;
+  }
+  .lg :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+  .status {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--ai-ink);
+  }
+</style>

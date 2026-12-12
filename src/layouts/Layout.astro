@@ -1,41 +1,78 @@
 ---
-import "../styles/global.css";
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Shortcuts from '../components/Shortcuts.astro';
+import { defaultLocale, locales, routes, type Locale, type PageKey, ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+  title: string;
+  description: string;
+  /** Hide the global footer (used by the printable CV). */
+  bare?: boolean;
+  /** Highlight the current page in the nav (off on the 404). */
+  navCurrent?: boolean;
+}
+
+const { locale, page, title, description, bare = false, navCurrent = true } = Astro.props;
+const site = Astro.site ?? new URL('https://facundocapua.dev');
+const canonical = new URL(routes[locale][page], site);
+const alternates = locales.map((l) => ({ l, href: new URL(routes[l][page], site).href }));
 ---
 
 <!doctype html>
-<html lang="es">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Facundo Capua - Desarrollador Full Stack especializado en tecnologías modernas y soluciones web innovadoras." />
-		<meta name="keywords" content="desarrollador, full stack, javascript, typescript, react, nextjs" />
-		<meta property="og:title" content="Facundo Capua - Desarrollador Full Stack" />
-		<meta property="og:description" content="Desarrollador Full Stack especializado en tecnologías modernas y soluciones web innovadoras." />
-		<meta property="og:type" content="website" />
-		<meta name="twitter:card" content="summary_large_image" />
-		<title>Facundo Capua - Desarrollador Full Stack</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {alternates.map(({ l, href }) => <link rel="alternate" hreflang={l} href={href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(routes[defaultLocale][page], site).href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">{ui[locale].skip}</a>
+    <Header locale={locale} page={page} current={navCurrent} />
+    <main id="content">
+      <slot />
+    </main>
+    {!bare && <Footer locale={locale} page={page} />}
+    <Shortcuts locale={locale} />
+  </body>
 </html>
 
-<style is:global>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-		font-family: 'Montserrat', sans-serif;
-	}
-
-	h1, h2, h3, h4, h5, h6 {
-		font-family: 'Inter', sans-serif;
-		font-weight: 600;
-	}
+<style>
+  .skip {
+    position: absolute;
+    left: var(--gutter);
+    top: -4rem;
+    z-index: 10;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+  .skip:focus {
+    top: 0.75rem;
+  }
 </style>

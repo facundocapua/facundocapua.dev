@@ -1,0 +1,223 @@
+---
+import { locales, navLabels, routes, ui, type Locale, type PageKey } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+  /** Mark the nav item for `page` as current (off on the 404). */
+  current?: boolean;
+}
+
+const { locale, page, current = true } = Astro.props;
+const t = ui[locale];
+// /cv is deliberately not in the main nav (PRODUCT.md); it is linked from /sobre-mi and the footer.
+const pages: PageKey[] = ['home', 'about', 'now'];
+---
+
+<header class="bar">
+  <a class="name" href={routes[locale].home}>facundocapua</a>
+  <nav aria-label={t.navLabel}>
+    <ul>
+      {
+        pages.map((p) => (
+          <li>
+            <a class="mono" href={routes[locale][p]} aria-current={current && p === page ? 'page' : undefined}>
+              {navLabels[locale][p]}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="tools">
+    <ul class="mono lang" aria-label={t.langLabel}>
+      {
+        locales.map((l) => (
+          <li>
+            {l === locale ? (
+              <span class="current" aria-current="true">
+                {l}
+                <span class="sr-only"> · {ui[l].langName}</span>
+              </span>
+            ) : (
+              <a href={routes[l][page]} hreflang={l} lang={l}>
+                {l}
+                <span class="sr-only"> · {ui[l].langName}</span>
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <button class="mono theme" type="button" data-theme-toggle data-labels={JSON.stringify(t.theme)}>
+      <svg class="icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+        <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path>
+      </svg>
+      <span class="label">{t.themeLabel}<span aria-hidden="true">:</span></span> <span data-theme-value>{t.theme.auto}</span>
+    </button>
+  </div>
+</header>
+
+<script>
+  type Mode = 'auto' | 'light' | 'dark';
+  const order: Mode[] = ['auto', 'light', 'dark'];
+  const root = document.documentElement;
+
+  function current(): Mode {
+    const v = root.dataset.theme;
+    return v === 'light' || v === 'dark' ? v : 'auto';
+  }
+
+  function render() {
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+      const labels = JSON.parse(btn.dataset.labels ?? '{}') as Record<Mode, string>;
+      const out = btn.querySelector('[data-theme-value]');
+      if (out) out.textContent = labels[current()];
+    });
+  }
+
+  function cycleTheme() {
+    const next = order[(order.indexOf(current()) + 1) % order.length];
+    if (next === 'auto') delete root.dataset.theme;
+    else root.dataset.theme = next;
+    try {
+      if (next === 'auto') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+    } catch {}
+    render();
+  }
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', cycleTheme));
+  document.addEventListener('theme:cycle', cycleTheme);
+  render();
+</script>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    min-height: 4.5rem;
+    padding-inline: var(--gutter);
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .name {
+    font-weight: 800;
+    font-stretch: 118%;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.25rem;
+  }
+  nav a {
+    display: block;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.875rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+  nav a:hover {
+    border-color: var(--rule);
+  }
+  nav a[aria-current='page'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.875rem;
+  }
+  /* Fixed order (en, es); the current language is the checked-out block, like the nav. */
+  .lang {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+  .lang a,
+  .lang .current {
+    display: block;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid transparent;
+    line-height: 1.2;
+  }
+  .lang a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .lang a:hover {
+    color: var(--ink);
+    border-color: var(--rule);
+  }
+  .lang .current {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .theme {
+    background: none;
+    border: 1px solid var(--rule-soft);
+    color: var(--ink);
+    padding: 0.4rem 0.6rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .theme:hover {
+    border-color: var(--rule);
+  }
+  .theme {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .theme .label {
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 40rem) {
+    .theme .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+    .bar {
+      padding-block: 0.75rem;
+      row-gap: 0.5rem;
+    }
+    nav {
+      order: 3;
+      width: 100%;
+      overflow-x: auto;
+    }
+    nav a {
+      padding-inline: 0.5rem;
+    }
+    /* Touch targets: at least 44px tall on small screens. */
+    nav a,
+    .lang a,
+    .lang .current,
+    .theme {
+      min-height: 2.75rem;
+      display: flex;
+      align-items: center;
+    }
+    .lang a,
+    .lang .current {
+      min-width: 2.75rem;
+      justify-content: center;
+    }
+  }
+</style>

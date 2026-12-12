@@ -1,0 +1,267 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import CommitGraph from '../components/CommitGraph.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import { formatMonth, routes, ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const now = await getEntry('now', locale);
+
+const copy = {
+  es: {
+    title: 'Facundo Capua · Technology leader · martech, cloud & AI',
+    description:
+      'Me apasiona la tecnología, aprender todo el tiempo y ayudar a que los equipos que lidero suban de nivel. Martech Director en Globant.',
+    statement:
+      'Me apasiona la tecnología, aprender todo el tiempo y ayudar a que los equipos que lidero suban de nivel.',
+    intro:
+      'Hoy soy Martech Director en Globant, donde lidero la transformación de un equipo de desarrollo hacia un paradigma AI-first.',
+    featuredRef: 'b009aeb (HEAD -> ia) · 2026 · Globant · en curso',
+    featuredTitle: 'Llevar un equipo de desarrollo a un paradigma AI-first',
+    featured: [
+      'Como Martech Director en Globant, lidero la transformación del equipo de desarrollo hacia un paradigma AI-first: repensar cómo diseñamos, escribimos y entregamos software cuando la IA es parte del trabajo diario.',
+      'Es el mismo camino que recorrí con Magento en 2011 y con la nube después: llegar temprano, entenderlo a fondo y llevarlo al equipo.',
+    ],
+    featuredNote: 'El caso completo, con contexto y resultados, llega con la sección de proyectos.',
+    howTitle: 'Cómo trabajo',
+    how: [
+      'Más de 20 años en e-commerce y plataformas digitales, con Magento y Adobe Commerce, Adobe Experience Manager y comercio headless. Tres ramas atraviesan todo lo que hago: ',
+      ['main', 'liderazgo'],
+      ', con organizaciones de ingeniería de más de 140 personas, estándares técnicos y equipos que crecen; ',
+      ['cloud', 'cloud y DevOps'],
+      ', con arquitectura en AWS, infraestructura como código, CI/CD y migraciones a la nube; e ',
+      ['ai', 'IA'],
+      ', que hoy cambia la forma en que construimos software.',
+    ],
+    nowTitle: 'Ahora',
+    nowMore: 'Ver todo lo que estoy haciendo ahora',
+    aboutMore: 'Conocer más sobre mí',
+  },
+  en: {
+    title: 'Facundo Capua · Technology leader · martech, cloud & AI',
+    description:
+      'I am passionate about technology, about learning all the time, and about helping the teams I lead level up. Martech Director at Globant.',
+    statement:
+      'I am passionate about technology, about learning all the time, and about helping the teams I lead level up.',
+    intro:
+      'Today I am Martech Director at Globant, where I am leading a development team’s transformation to an AI-first paradigm.',
+    featuredRef: 'b009aeb (HEAD -> ai) · 2026 · Globant · in progress',
+    featuredTitle: 'Taking a development team to an AI-first paradigm',
+    featured: [
+      'As Martech Director at Globant, I am leading the development team’s transformation to an AI-first paradigm: rethinking how we design, write and ship software when AI is part of the daily work.',
+      'It is the same path I took with Magento in 2011 and with the cloud afterwards: get there early, understand it deeply and bring it to the team.',
+    ],
+    featuredNote: 'The full case study, with context and results, arrives with the projects section.',
+    howTitle: 'How I work',
+    how: [
+      '20+ years in e-commerce and digital platforms, with Magento and Adobe Commerce, Adobe Experience Manager and headless commerce. Three branches run through everything I do: ',
+      ['main', 'leadership'],
+      ', with engineering organizations of 140+ people, technical standards and teams that grow; ',
+      ['cloud', 'cloud and DevOps'],
+      ', with AWS architecture, infrastructure as code, CI/CD and cloud migrations; and ',
+      ['ai', 'AI'],
+      ', which is changing the way we build software today.',
+    ],
+    nowTitle: 'Now',
+    nowMore: 'See everything I am doing now',
+    aboutMore: 'More about me',
+  },
+}[locale];
+---
+
+<Layout locale={locale} page="home" title={copy.title} description={copy.description}>
+  <section class="hero">
+    <div class="lead">
+      <h1 class="display">{copy.statement}</h1>
+      <p class="role">{t.role}</p>
+      <p class="intro">{copy.intro}</p>
+      <CopyEmail locale={locale} size="lg" />
+    </div>
+    <div class="history">
+      <CommitGraph locale={locale} />
+    </div>
+  </section>
+
+  <section class="featured wrap" aria-labelledby="featured-title">
+    <div>
+      <h2 id="featured-title" class="display">{copy.featuredTitle}</h2>
+      <p class="mono ref">{copy.featuredRef}</p>
+    </div>
+    <div class="featured-body">
+      {copy.featured.map((p) => <p>{p}</p>)}
+      <p class="note">{copy.featuredNote}</p>
+    </div>
+  </section>
+
+  <section class="how wrap" aria-labelledby="how-title">
+    <h2 id="how-title" class="display">{copy.howTitle}</h2>
+    <p class="how-text">
+      {
+        copy.how.map((part) =>
+          typeof part === 'string' ? part : <strong class:list={['branch', part[0]]}>{part[1]}</strong>,
+        )
+      }
+    </p>
+    <p class="more"><a href={routes[locale].about}>{copy.aboutMore}</a></p>
+  </section>
+
+  {
+    now && (
+      <section class="now wrap">
+        <div class="now-head">
+          <h2 class="display">{copy.nowTitle}</h2>
+          <p class="mono stamp">
+            {t.updated}{' '}
+            <time datetime={now.data.updated.toISOString().slice(0, 10)}>
+              {formatMonth(now.data.updated, locale)}
+            </time>
+          </p>
+        </div>
+        <ul>
+          {now.data.items.map((item) => (
+            <li>{item.text}</li>
+          ))}
+        </ul>
+        <p class="more">
+          <a href={routes[locale].now}>{copy.nowMore}</a>
+        </p>
+      </section>
+    )
+  }
+</Layout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(24rem, 40rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .lead {
+    padding: clamp(3rem, 8vh, 5.5rem) var(--gutter) 3rem;
+    align-self: start;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 1rem + 3vw, 3.75rem);
+    max-width: 19ch;
+  }
+  .role {
+    margin: 2rem 0 0;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    font-weight: 700;
+    font-stretch: 105%;
+  }
+  .intro {
+    margin: 0.75rem 0 2.25rem;
+    max-width: 46ch;
+    color: var(--ink-2);
+  }
+  .history {
+    border-left: 1px solid var(--rule);
+    background: var(--surface);
+  }
+
+  .featured {
+    padding-top: clamp(4rem, 9vw, 7rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  }
+  .ref {
+    margin: 1.25rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--ai-ink);
+  }
+  .featured h2 {
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+  }
+  .featured-body p {
+    margin: 0 0 1.25rem;
+    max-width: 52ch;
+  }
+  .featured-body .note {
+    color: var(--ink-2);
+    font-size: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .how {
+    padding-top: clamp(4rem, 9vw, 7rem);
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+  }
+  .how-text {
+    max-width: 62ch;
+    margin: 1.5rem 0 0;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.55;
+  }
+  .branch {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
+  }
+  .branch.main {
+    text-decoration-color: var(--main);
+  }
+  .branch.cloud {
+    text-decoration-color: var(--cloud);
+  }
+  .branch.ai {
+    text-decoration-color: var(--ai);
+  }
+  .more {
+    margin: 2.5rem 0 0;
+    font-weight: 700;
+  }
+
+  .now {
+    padding-top: clamp(4rem, 9vw, 7rem);
+  }
+  .now-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .stamp {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+  .now ul {
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 52rem;
+    border-top: 1px solid var(--rule);
+  }
+  .now li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 64rem) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .history {
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .featured {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
