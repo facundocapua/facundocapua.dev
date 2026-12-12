@@ -16,6 +16,8 @@ pnpm cv:pdf     # build, render /cv and /es/cv to public/facundo-capua-cv-{es,en
 pnpm deploy     # build + wrangler deploy (Cloudflare Workers static assets, see wrangler.jsonc)
 ```
 
+Deploys normally go through CI, not `pnpm deploy`: `.github/workflows/deploy.yml` builds every pull request and, on push to `main`, builds and runs `wrangler deploy` in the `production` environment. It needs the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Actions are pinned to commit SHAs; keep them pinned when updating. Node comes from `.nvmrc` and pnpm from `packageManager` in `package.json`. CI does not regenerate the CV PDFs (no Chrome there): run `pnpm cv:pdf` locally and commit them.
+
 The repo has no test suite or linter. To type-check, run `npx tsc --noEmit`.
 
 ## Architecture
