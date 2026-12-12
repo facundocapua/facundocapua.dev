@@ -8,7 +8,7 @@ export const defaultLocale: Locale = 'en';
 /** Route for each page in each locale. English is the default and has no prefix. */
 export const routes: Record<Locale, Record<PageKey, string>> = {
   en: { home: '/', about: '/about', now: '/now', cv: '/cv' },
-  es: { home: '/es/', about: '/es/sobre-mi', now: '/es/ahora', cv: '/es/cv' },
+  es: { home: '/es', about: '/es/sobre-mi', now: '/es/ahora', cv: '/es/cv' },
 };
 
 /** Second key of each `g <key>` navigation shortcut, per locale (mnemonic in each language). */
