@@ -1,0 +1,179 @@
+---
+import { navKeys, routes, ui, type Locale, type PageKey } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const nav = Object.fromEntries(
+  (Object.keys(navKeys[locale]) as PageKey[]).map((p) => [navKeys[locale][p], routes[locale][p]]),
+);
+---
+
+<div id="shortcuts" popover class="panel" data-nav={JSON.stringify(nav)}>
+  <h2>{t.shortcutsTitle}</h2>
+  <dl>
+    {
+      t.shortcuts.map(([k, label]) => (
+        <div>
+          <dt class="mono">
+            {k.split(' ').map((part) => (
+              <kbd>{part}</kbd>
+            ))}
+          </dt>
+          <dd>{label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <button type="button" class="mono close" popovertarget="shortcuts" popovertargetaction="hide">{t.close}</button>
+</div>
+
+<p class="toast mono" role="status" aria-live="polite" data-sudo={t.sudo}></p>
+
+<script>
+  const panel = document.getElementById('shortcuts') as HTMLElement & { togglePopover?: () => void };
+  const nav = JSON.parse(panel?.dataset.nav ?? '{}') as Record<string, string>;
+  const toast = document.querySelector<HTMLElement>('.toast');
+  let pendingG = false;
+  let gTimer = 0;
+  let typed = '';
+
+  function isTyping(target: EventTarget | null) {
+    const el = target as HTMLElement | null;
+    return !!el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
+  }
+
+  function showToast(text: string) {
+    if (!toast) return;
+    toast.textContent = text;
+    toast.dataset.on = '';
+    window.setTimeout(() => {
+      delete toast.dataset.on;
+    }, 4000);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
+    const key = e.key.toLowerCase();
+
+    typed = (typed + key).slice(-4);
+    if (typed === 'sudo') {
+      showToast(toast?.dataset.sudo ?? '');
+      typed = '';
+      return;
+    }
+
+    if (pendingG) {
+      pendingG = false;
+      window.clearTimeout(gTimer);
+      if (nav[key]) {
+        e.preventDefault();
+        window.location.href = nav[key];
+      }
+      return;
+    }
+
+    if (key === 'g') {
+      pendingG = true;
+      gTimer = window.setTimeout(() => (pendingG = false), 900);
+    } else if (e.key === '?') {
+      e.preventDefault();
+      panel?.togglePopover?.();
+    } else if (key === 'e') {
+      document.dispatchEvent(new Event('email:copy'));
+    } else if (key === 't') {
+      document.dispatchEvent(new Event('theme:cycle'));
+    }
+  });
+
+  console.log(
+    '%c$ git log --author="Facundo Capua"\n%cSi estás leyendo esto, probablemente nos llevemos bien. me@facundocapua.dev',
+    'font-family:monospace;font-weight:bold',
+    'font-family:monospace',
+  );
+</script>
+
+<style>
+  .panel {
+    margin: auto;
+    width: min(26rem, calc(100vw - 2rem));
+    padding: 1.5rem;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    box-shadow: 0 1.5rem 3rem -1rem rgb(13 17 23 / 0.35);
+  }
+  .panel::backdrop {
+    background: rgb(13 17 23 / 0.35);
+  }
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.125rem;
+    font-stretch: 112%;
+    font-weight: 800;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--rule-soft);
+    padding-bottom: 0.5rem;
+  }
+  dt {
+    display: flex;
+    gap: 0.25rem;
+  }
+  dd {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  kbd {
+    font-family: inherit;
+    font-size: 0.8125rem;
+    border: 1px solid var(--rule);
+    padding: 0.05rem 0.4rem;
+    min-width: 1.6rem;
+    text-align: center;
+  }
+  .close {
+    margin-top: 1.25rem;
+    background: none;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    translate: -50% 1rem;
+    margin: 0;
+    max-width: calc(100vw - 2rem);
+    padding: 0.75rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.8125rem;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 240ms var(--ease-out),
+      translate 240ms var(--ease-out);
+  }
+  .toast[data-on] {
+    opacity: 1;
+    translate: -50% 0;
+  }
+  .toast:empty {
+    padding: 0;
+  }
+</style>

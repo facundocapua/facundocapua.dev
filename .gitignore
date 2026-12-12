@@ -25,3 +25,10 @@ pnpm-debug.log*
 
 # vscode settings folder
 .vscode/
+# tooling
+.playwright-mcp/
+.wrangler/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/config.local.json

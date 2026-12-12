@@ -1,0 +1,294 @@
+---
+import { branchLabels, commitHash, commits, type Branch } from '../data/career';
+import { routes, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+// Scale: real time. The distance between two commits is their distance in years.
+// Two layouts share the scale logic: `wide` (one-line labels) and `narrow`
+// (labels wrap, so rows and years get more room). A container query picks one.
+const TOP = 2027.4;
+const BOTTOM = 2007;
+const PAD = 20;
+const LANE: Record<Branch, number> = { main: 22, cloud: 58, ai: 58 };
+const LABEL_X = 104;
+
+const base = [...commits]
+  .sort((a, b) => b.at - a.at)
+  .map((c) => ({
+    ...c,
+    hash: commitHash(c),
+    year: Math.floor(c.at),
+  }));
+
+function layout(pxPerYear: number, row: number) {
+  const y = (at: number) => PAD + (TOP - at) * pxPerYear;
+  let prev = -Infinity;
+  const placed = base.map((c) => {
+    const ny = y(c.at);
+    const ly = Math.max(ny - 14, prev + row);
+    prev = ly;
+    return { ...c, x: LANE[c.branch], y: ny, ly };
+  });
+  const main = placed.filter((n) => n.branch === 'main');
+  const mainTop = Math.min(...main.map((n) => n.y));
+  const mainBottom = Math.max(...main.map((n) => n.y));
+  const fork = y(2015.17);
+  const merge = y(2021.67);
+  const head = placed.find((n) => n.head)!;
+  const height = Math.round(Math.max((TOP - BOTTOM) * pxPerYear + PAD * 2, prev + row));
+  return {
+    height,
+    placed,
+    mainPath: `M${LANE.main} ${mainBottom} V${mainTop}`,
+    cloudPath: `M${LANE.main} ${fork} C${LANE.main} ${fork - 18} ${LANE.cloud} ${fork - 18} ${LANE.cloud} ${fork - 36} V${merge + 36} C${LANE.cloud} ${merge + 18} ${LANE.main} ${merge + 18} ${LANE.main} ${merge}`,
+    aiPath: `M${LANE.main} ${y(2026.58)} L${LANE.ai} ${head.y}`,
+    openPath: `M${LANE.ai} ${head.y} V${PAD - 6}`,
+  };
+}
+
+const layouts = [
+  { name: 'wide', ...layout(34, 60) },
+  { name: 'narrow', ...layout(40, 84) },
+];
+const labels = branchLabels[locale];
+const headRef = locale === 'es' ? 'HEAD -> ia' : 'HEAD -> ai';
+const legend: Branch[] = ['main', 'cloud', 'ai'];
+const cvBase = routes[locale].cv;
+const caption =
+  locale === 'es'
+    ? 'Historial de 2007 a hoy. La distancia entre commits es el tiempo real. Elige una rama arriba para aislarla.'
+    : 'History from 2007 to today. The distance between commits is real time. Pick a branch above to isolate it.';
+const legendLabel = locale === 'es' ? 'Aislar una rama' : 'Isolate a branch';
+---
+
+<figure class="graph" data-graph>
+  <div class="legend" role="group" aria-label={legendLabel}>
+    {
+      legend.map((b) => (
+        <button type="button" class:list={['mono', 'chip', b]} data-branch={b} aria-pressed="false">
+          <span class="swatch" aria-hidden="true" />
+          {labels[b]}
+        </button>
+      ))
+    }
+  </div>
+  {
+    layouts.map((l) => (
+      <div class:list={['canvas', l.name]} style={`height:${l.height}px`}>
+        <svg width={LABEL_X} height={l.height} aria-hidden="true">
+          <path class="edge main" d={l.mainPath} />
+          <path class="edge cloud" d={l.cloudPath} />
+          <path class="edge ai" d={l.aiPath} />
+          <path class="edge ai open" d={l.openPath} />
+          {l.placed.map((n) => (
+            <g class:list={['node', n.branch, { head: n.head }]}>
+              <path class="leader" d={`M${n.x + 9} ${n.y} H${LABEL_X - 30} L${LABEL_X - 8} ${n.ly + 16}`} />
+              <circle cx={n.x} cy={n.y} r={n.head ? 9 : 6} />
+            </g>
+          ))}
+        </svg>
+        <ol>
+          {l.placed.map((n) => (
+            <li class:list={['commit', n.branch, { head: n.head }]} style={`top:${n.ly}px`}>
+              <a href={`${cvBase}#${n.cv}`}>
+                <span class="meta mono">
+                  {n.hash} · {n.year}
+                  {n.head && <span class="tag">{headRef}</span>}
+                </span>
+                <span class="msg">{n.message[locale]}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))
+  }
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-graph]').forEach((graph) => {
+    const chips = graph.querySelectorAll<HTMLButtonElement>('[data-branch]');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const branch = chip.dataset.branch!;
+        const active = graph.dataset.isolate === branch;
+        if (active) delete graph.dataset.isolate;
+        else graph.dataset.isolate = branch;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(!active && c === chip)));
+      });
+    });
+  });
+</script>
+
+<style>
+  .graph {
+    margin: 0;
+    position: relative;
+    container-type: inline-size;
+  }
+  .canvas.narrow {
+    display: none;
+  }
+  @container (max-width: 34rem) {
+    .canvas.wide {
+      display: none;
+    }
+    .canvas.narrow {
+      display: block;
+    }
+  }
+  .legend {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    color: var(--ink);
+    border: 1px solid var(--rule-soft);
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: border-color 160ms var(--ease-out);
+  }
+  .chip:hover,
+  .chip[aria-pressed='true'] {
+    border-color: var(--rule);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .swatch {
+    width: 1.1rem;
+    height: 3px;
+    background: var(--c);
+  }
+  .main {
+    --c: var(--main);
+    --c-ink: var(--main-ink);
+  }
+  .cloud {
+    --c: var(--cloud);
+    --c-ink: var(--cloud-ink);
+  }
+  .ai {
+    --c: var(--ai);
+    --c-ink: var(--ai-ink);
+  }
+  .canvas {
+    position: relative;
+    padding-inline: 1.25rem;
+  }
+  svg {
+    position: absolute;
+    top: 0;
+    left: 1.25rem;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: opacity 240ms var(--ease-out);
+  }
+  .edge.open {
+    stroke-width: 2;
+    stroke-dasharray: 3 5;
+  }
+  .node circle {
+    fill: var(--paper);
+    stroke: var(--c);
+    stroke-width: 3;
+  }
+  .node.head circle {
+    fill: var(--c);
+    stroke: var(--ink);
+  }
+  .leader {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+  }
+  .node {
+    transition: opacity 240ms var(--ease-out);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .commit {
+    position: absolute;
+    left: calc(1.25rem + 104px);
+    right: 1.25rem;
+    transition: opacity 240ms var(--ease-out);
+  }
+  .commit a {
+    display: block;
+    text-decoration: none;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--ink-2);
+  }
+  .msg {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.3;
+    font-weight: 500;
+    font-stretch: 100%;
+    transition:
+      font-weight 200ms var(--ease-out),
+      font-stretch 200ms var(--ease-out);
+  }
+  .commit a:hover .msg,
+  .commit a:focus-visible .msg,
+  .commit.head .msg {
+    font-weight: 800;
+    font-stretch: 110%;
+  }
+  .commit a:hover .msg {
+    text-decoration: underline;
+    text-decoration-color: var(--c);
+    text-decoration-thickness: 2px;
+  }
+  .tag {
+    background: var(--ai);
+    color: #0d1117;
+    font-weight: 700;
+    padding: 0 0.35rem;
+  }
+  figcaption {
+    padding: 0.875rem 1.25rem;
+    border-top: 1px solid var(--rule-soft);
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+
+  /* Isolating a branch dims everything else. */
+  [data-isolate] :is(.edge, .node, .commit) {
+    opacity: 0.18;
+  }
+  [data-isolate='main'] :is(.edge, .node, .commit).main,
+  [data-isolate='cloud'] :is(.edge, .node, .commit).cloud,
+  [data-isolate='ai'] :is(.edge, .node, .commit).ai {
+    opacity: 1;
+  }
+</style>

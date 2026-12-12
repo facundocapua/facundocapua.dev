@@ -1,0 +1,70 @@
+{
+  "buildPath": "code",
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/**"
+        ],
+        "createdAt": "2026-11-14T11:30:14.501Z",
+        "reason": "Agent: throwaway decision sketches, gitignored, never shipped"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/**"
+        ],
+        "createdAt": "2026-11-14T11:30:14.538Z",
+        "reason": "Agent: canon card sketch deliberately shows the category-standard font; not shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/**"
+        ],
+        "createdAt": "2026-11-14T11:39:33.018Z",
+        "reason": "Agent: throwaway decision sketches, gitignored, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "src/components/Shortcuts.astro"
+        ],
+        "createdAt": "2026-11-14T11:39:33.053Z",
+        "reason": "Agent: only hit is font-family in a DevTools console.log style string, not page typography"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/**"
+        ],
+        "createdAt": "2026-12-12T10:36:45.665Z",
+        "reason": "Agent: throwaway font-comparison sketch, gitignored, never shipped"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/**"
+        ],
+        "createdAt": "2026-12-12T10:36:45.688Z",
+        "reason": "Agent: throwaway font-comparison sketch, gitignored, never shipped"
+      }
+    ]
+  }
+}

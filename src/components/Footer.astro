@@ -1,0 +1,85 @@
+---
+import CopyEmail from './CopyEmail.astro';
+import { routes, ui, type Locale, type PageKey } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+}
+
+const { locale, page } = Astro.props;
+const t = ui[locale];
+---
+
+<footer class="foot">
+  <div class="wrap grid">
+    <h2 class="display">{t.footerTitle}</h2>
+    <div>
+      <p class="lede">{t.footerText}</p>
+      <CopyEmail locale={locale} size="lg" />
+      {page !== 'cv' && <p class="cv"><a href={routes[locale].cv}>{t.cvLink}</a></p>}
+    </div>
+  </div>
+  <div class="wrap base">
+    <span>© {new Date().getFullYear()} Facundo Capua</span>
+    <span class="hint">{t.shortcutsHint[0]}<kbd class="mono">?</kbd>{t.shortcutsHint[1]}</span>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    border-top: 1px solid var(--rule);
+    margin-top: clamp(4rem, 10vw, 8rem);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+  }
+  .lede {
+    margin: 0 0 1.5rem;
+    max-width: 44ch;
+    color: var(--ink-2);
+  }
+  .cv {
+    margin: 1.5rem 0 0;
+    font-weight: 700;
+    font-stretch: 105%;
+  }
+  .base {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--rule-soft);
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+  @media (max-width: 48rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  kbd {
+    border: 1px solid var(--rule-soft);
+    padding: 0 0.35rem;
+    margin-inline: 0.3rem;
+    font-size: 0.75rem;
+  }
+  @media (hover: none) {
+    .hint {
+      display: none;
+    }
+  }
+  @media print {
+    .foot {
+      display: none;
+    }
+  }
+</style>
